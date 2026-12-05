@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f7f4ed;
+    --ink-primary: #0b1729;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tricolore-rule {
+  background: linear-gradient(
+    90deg,
+    #003189 0%,
+    #003189 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #d52b1e 66.66%,
+    #d52b1e 100%
+  );
+}
