@@ -187,9 +187,9 @@ export const SiteFooter: React.FC = () => {
 
           <p>
             <strong className="text-slate-200">
-              Déclaration d&apos;indépendance et d&apos;affiliation :
+              Déclaration d&apos;indépendance, de classement et d&apos;affiliation (art. L. 111-7 C. conso.) :
             </strong>{" "}
-            HexaCote.com n&apos;est pas un opérateur de jeux en ligne, n&apos;accepte aucun dépôt, ne réalise aucune prise de pari et n&apos;est aucunement rattaché à l&apos;Autorité Nationale des Jeux (les logos institutionnels ci-dessus renvoient vers les ressources publiques officielles de prévention et de contrôle). Tous les liens commerciaux (<code>rel=&quot;sponsored&quot;</code>) dirigent vers des sites en <code>.fr</code> titulaires d&apos;un agrément ANJ pour les paris sportifs ou le poker en ligne. Une commission partenaire peut être perçue lors d&apos;une ouverture de compte, sans surcoût pour l&apos;utilisateur.
+            HexaCote.com n&apos;est pas un opérateur de jeux en ligne, n&apos;accepte aucun dépôt, ne réalise aucune prise de pari et n&apos;est aucunement rattaché à l&apos;Autorité Nationale des Jeux. Ce site présente une sélection non exhaustive de 6 opérateurs en <code>.fr</code> titulaires d&apos;un agrément ANJ actif. Les accords commerciaux d&apos;affiliation (<code>rel=&quot;sponsored&quot;</code>) peuvent donner lieu à une commission et influer sur la sélection des opérateurs comparés ainsi que sur leur ordre d&apos;affichage par défaut, sans jamais modifier les scores documentaires objectifs ni inclure d&apos;opérateur non agréé.
           </p>
         </div>
 

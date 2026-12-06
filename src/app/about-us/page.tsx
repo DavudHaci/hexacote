@@ -78,7 +78,7 @@ export default function AboutUsPage() {
               ).
             </p>
             <p>
-              HexaCote.com ne vend aucun abonnement ni pronostic payant. Le site peut percevoir une commission d&apos;affiliation lorsqu&apos;un visiteur majeur (+18) ouvre un compte auprès d&apos;un opérateur agréé via un lien identifié <code>rel=&quot;sponsored&quot;</code>. Pour toute correction documentaire, écrivez directement à{" "}
+              HexaCote.com ne vend aucun abonnement ni pronostic payant. Conformément à l&apos;article L. 111-7 du Code de la consommation, nous précisons que ce comparatif porte sur un panel non exhaustif de 6 opérateurs titulaires d&apos;un agrément ANJ actif (sur les 17 opérateurs agréés en France). Le site peut percevoir une commission d&apos;affiliation lorsqu&apos;un visiteur majeur (+18) ouvre un compte via un lien identifié <code>rel=&quot;sponsored&quot;</code> ; l&apos;existence de ces partenariats commerciaux peut influer sur la sélection des opérateurs comparés et leur ordre de présentation par défaut, sans jamais modifier l&apos;application arithmétique de notre barème documentaire sur 10 points. Pour toute correction documentaire, écrivez directement à{" "}
               <a
                 href={`mailto:${PORTAL_META.publisher.contactEmail}`}
                 className="font-bold text-[#003189] underline"

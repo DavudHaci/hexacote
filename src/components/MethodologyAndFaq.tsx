@@ -10,24 +10,24 @@ export const MethodologyAndFaq: React.FC = () => {
 
   const pillars = [
     {
-      weight: "Pondération 30 %",
-      title: "Agréments & Outils de Modération",
-      desc: "Vérification des décisions publiques d'agrément sur anj.fr (Paris Sportifs & Poker) et présence des plafonds de dépôt et d'auto-exclusion.",
+      weight: "Max 3,0 pts / 10",
+      title: "Agréments ANJ Sport & Poker",
+      desc: "1,5 pt pour un agrément ANJ Paris Sportifs actif + 1,5 pt pour un agrément ANJ Poker actif sur compte unique (vérifié sur anj.fr).",
     },
     {
-      weight: "Pondération 30 %",
-      title: "Clarté des Règlements d'Offres",
-      desc: "Examen des conditions générales promotionnelles : distinction entre remboursement Cash (après KYC) et crédits de jeu non retirables (Freebets).",
+      weight: "Max 3,0 pts / 10",
+      title: "Modalités de l'Offre d'Accueil",
+      desc: "3,0 pts remboursement Cash sans rejeu (après KYC) ; 2,5 pts crédits Freebets à rejeu unique ; 2,0 pts bonus libérable par paliers sous 30 jours.",
     },
     {
-      weight: "Pondération 20 %",
-      title: "Seuils de Dépôt & Modalités KYC",
-      desc: "Relevé documentaire du dépôt minimum exigé (5 € à 10 €), des moyens de paiement acceptés et des règles de validation des retraits SEPA.",
+      weight: "Max 2,0 pts / 10",
+      title: "Seuils de Dépôt & Virements SEPA",
+      desc: "1,0 pt seuil de dépôt minimum <= 10 € dans les CGU + 1,0 pt virement SEPA instantané documenté (0,5 pt pour SEPA standard 24–72h ouvrées).",
     },
     {
-      weight: "Pondération 20 %",
+      weight: "Max 2,0 pts / 10",
       title: "Applications & Canaux Support",
-      desc: "Disponibilité sur iOS/Android et accessibilité publique du service client francophone (chat, formulaire, téléphone ou courriel).",
+      desc: "1,0 pt apps iOS/Android et limites de jeu + 0,5 pt centre d'aide/courriel public + 0,5 pt chat en direct ou assistance téléphonique.",
     },
   ];
 

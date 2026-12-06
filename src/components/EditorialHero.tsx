@@ -39,9 +39,9 @@ export const EditorialHero: React.FC = () => {
               <Info className="mt-0.5 size-4 shrink-0 text-[#003189]" />
               <div>
                 <strong className="font-bold text-marine-900">
-                  Indépendance &amp; Transparence Affiliate (+18) :
+                  Indépendance &amp; Transparence Affiliate (art. L. 111-7 C. conso. • 18+) :
                 </strong>{" "}
-                HexaCote.com est un comparateur privé indépendant (non affilié et non agréé par l&apos;ANJ) et n&apos;encaisse aucune mise. Certains liens vers les opérateurs agréés sont des liens affiliés (<code>rel=&quot;sponsored&quot;</code>) pouvant générer une commission, sans frais supplémentaires pour l&apos;utilisateur.{" "}
+                HexaCote.com est un comparateur privé indépendant (non affilié et non agréé par l&apos;ANJ) présentant un panel non exhaustif de 6 opérateurs titulaires d&apos;un agrément ANJ actif (sur 17 opérateurs agréés en France). Les liens commerciaux (<code>rel=&quot;sponsored&quot;</code>) peuvent générer une commission susceptible d&apos;influer sur la sélection des opérateurs affichés et leur ordre de présentation par défaut, sans jamais modifier les scores documentaires factuels ni référencer d&apos;opérateur non agréé.{" "}
                 <button
                   type="button"
                   onClick={() => setDisclosureOpen(true)}
@@ -144,7 +144,7 @@ export const EditorialHero: React.FC = () => {
                 <strong>HexaCote.com</strong> est un site d&apos;information privé et indépendant réservé aux personnes majeures (+18 ans). HexaCote.com n&apos;est ni un opérateur de jeux, ni un service rattaché à l&apos;Autorité Nationale des Jeux (ANJ).
               </p>
               <p>
-                Conformément aux règles Google Ads applicables aux agrégateurs et au droit de la consommation, nous signalons que nos liens sortants vers les opérateurs (<code>rel=&quot;sponsored&quot;</code>) peuvent donner lieu à une commission publicitaire en cas d&apos;ouverture de compte.
+                Conformément à l&apos;article L. 111-7 du Code de la consommation et aux règles Google Ads applicables aux agrégateurs, nous signalons que nos liens sortants (<code>rel=&quot;sponsored&quot;</code>) peuvent donner lieu à une commission publicitaire. Cette rémunération peut influer sur la sélection non exhaustive des 6 opérateurs présentés (parmi les 17 opérateurs agréés par l&apos;ANJ) ainsi que sur leur ordre de présentation par défaut, sans jamais altérer le calcul factuel du score documentaire sur 10 points.
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm">
                 <li>Seuls des opérateurs détenteurs d&apos;un agrément ANJ actif sur domaine <code>.fr</code> sont référencés.</li>

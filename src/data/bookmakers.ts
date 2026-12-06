@@ -7,17 +7,21 @@ export interface BookmakerItem {
   legalEntity: string;
   domain: string;
   ribbon: string;
-  anjLicense: string;
+  anjLicenseSport: string;
+  anjLicensePoker: string;
   anjDecisionRef: string;
   anjDecisionUrl: string;
+  anjPokerDecisionUrl: string;
   verticals: VerticalType[];
   verticalLabels: string[];
   editorialScore: number;
+  scoreJustification: string;
   offerTitle: string;
   offerSubtext: string;
   refundType:
     | "REMBOURSEMENT CASH (APRÈS KYC)"
-    | "CRÉDITS DE JEU NON RETIRABLES (FREEBETS)";
+    | "CRÉDITS DE JEU NON RETIRABLES (FREEBETS)"
+    | "BONUS DÉBLOCABLE PAR PALIERS (SOUS CONDITIONS)";
   minDepositEur: number;
   payoutInfo: string;
   sepaInstantSupported: boolean;
@@ -27,11 +31,18 @@ export interface BookmakerItem {
   payments: string[];
   strengths: string[];
   watchouts: string[];
+  /**
+   * Barème documentaire strictement additif sur 10,0 points :
+   * - agrementsModeration : / 3,0 pts (1,5 pt agrément PS actif + 1,5 pt agrément PO actif sur compte unique)
+   * - modalitesOffre      : / 3,0 pts (3,0 Cash sans rejeu après KYC ; 2,5 Freebets 1x rejeu ; 2,0 Paliers/multi-étapes)
+   * - depotsRetraits      : / 2,0 pts (1,0 dépôt min <= 10 € + 1,0 SEPA instantané documenté ou 0,5 SEPA standard)
+   * - transparenceSupport : / 2,0 pts (1,0 apps iOS/Android & limites + 0,5 aide/email public + 0,5 chat/téléphone direct)
+   */
   subScores: {
-    conformiteAnj: number;
-    clarteBonus: number;
-    paiementsSeuils: number;
-    ergonomieSupport: number;
+    agrementsModeration: number;
+    modalitesOffre: number;
+    depotsRetraits: number;
+    transparenceSupport: number;
   };
   auditDate: string;
   legalNotice: string;
@@ -40,7 +51,7 @@ export interface BookmakerItem {
 export const PORTAL_META = {
   brand: "HexaCote",
   domain: "hexacote.com",
-  fullUrl: "https://hexacote.com",
+  fullUrl: "https://www.hexacote.com",
   tagline:
     "Comparateur Indépendant d'Opérateurs de Paris Sportifs & Poker en Ligne",
   updatedDate: "6 décembre 2026",
@@ -67,13 +78,17 @@ export const BOOKMAKERS: BookmakerItem[] = [
     legalEntity: "Winamax SA",
     domain: "winamax.fr",
     ribbon: "1er Pari Perdant Remboursé en Cash • Sport & Poker",
-    anjLicense:
-      "N° 0003-PS-2024-05-14-AGR-02 (Sport) & N° 0003-PO-2025-09-08-AGR-03 (Poker)",
+    anjLicenseSport: "N° 0003-PS-2024-05-14-AGR-02 (Décision n° 2024-107)",
+    anjLicensePoker: "N° 0003-PO-2025-09-08-AGR-03 (Décision n° 2025-124)",
     anjDecisionRef: "Décisions ANJ n° 2024-107 & n° 2025-124",
     anjDecisionUrl: "https://www.anj.fr/node/3056",
+    anjPokerDecisionUrl:
+      "https://anj.fr/sites/default/files/2025-06/D%C3%A9cision%202025-124_Renouvellement_Agr%C3%A9ment_PokerEnLigne_Winamax.pdf",
     verticals: ["sport", "poker"],
     verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 9.4,
+    editorialScore: 9.5,
+    scoreJustification:
+      "3,0/3 (agréments PS + PO actifs) + 3,0/3 (remboursement Cash sans obligation de rejeu après KYC) + 2,0/2 (dépôt min. 10 € & virement SEPA instantané documenté) + 1,5/2 (apps iOS/Android, outils de limites et support par formulaire/courriel, sans ligne téléphonique).",
     offerTitle: "1er pari sportif perdant remboursé en CASH jusqu'à 100 €*",
     offerSubtext:
       "Remboursement en argent réel dans la limite du 1er dépôt (1er pari placé sous 30 jours, hors Cashout et paris système).",
@@ -81,7 +96,7 @@ export const BOOKMAKERS: BookmakerItem[] = [
     minDepositEur: 10,
     payoutInfo: "Virement SEPA (instantané disponible après validation KYC)",
     sepaInstantSupported: true,
-    publicAppNote: "iOS & Android vérifiées",
+    publicAppNote: "iOS & Android publiées",
     affiliateUrl: "https://www.winamax.fr/paris-sportifs",
     termsUrl: "https://www.winamax.fr/paris-sportifs-offre-bienvenue",
     payments: [
@@ -94,19 +109,19 @@ export const BOOKMAKERS: BookmakerItem[] = [
       "Virement SEPA",
     ],
     strengths: [
-      "Remboursement du 1er pari éligible perdant en solde réel (retirable une fois le compte KYC validé)",
-      "Double agrément ANJ couvrant les paris sportifs et le poker en ligne sur un compte unique",
-      "Règlement promotionnel public détaillant clairement les exclusions (Cashout, grilles, systèmes)",
+      "Remboursement du 1er pari éligible perdant en solde réel (retirable une fois le dossier KYC validé)",
+      "Double agrément ANJ couvrant les paris sportifs (2024-107) et le poker en ligne (2025-124)",
+      "Règlement promotionnel public détaillant explicitement les exclusions (Cashout, grilles, systèmes)",
     ],
     watchouts: [
-      "Tout retrait (gains ou remboursement cash) exige la validation préalable d'une pièce d'identité et d'un justificatif",
-      "Le premier pari éligible doit impérativement être engagé dans les 30 jours suivant le premier dépôt",
+      "Tout retrait exige la validation préalable d'une pièce d'identité et d'un justificatif bancaire (KYC)",
+      "Le premier pari éligible doit être engagé dans les 30 jours suivant le premier dépôt",
     ],
     subScores: {
-      conformiteAnj: 9.6,
-      clarteBonus: 9.5,
-      paiementsSeuils: 9.3,
-      ergonomieSupport: 9.2,
+      agrementsModeration: 3.0,
+      modalitesOffre: 3.0,
+      depotsRetraits: 2.0,
+      transparenceSupport: 1.5,
     },
     auditDate: "06/12/2026",
     legalNotice:
@@ -118,13 +133,18 @@ export const BOOKMAKERS: BookmakerItem[] = [
     name: "Betclic",
     legalEntity: "Betclic Enterprises Limited",
     domain: "betclic.fr",
-    ribbon: "Interface Mobile Fluide • Paris Sportifs & Poker",
-    anjLicense: "N° 0011-PS-2025-09-08-AGR-03 (Paris Sportifs) & Poker",
-    anjDecisionRef: "Décision ANJ n° 2025-148 du 24 juillet 2025",
+    ribbon: "Agréments ANJ Renouvelés 2025–2030 • Sport & Poker",
+    anjLicenseSport: "N° 0011-PS-2025-09-08-AGR-03 (Décision n° 2025-148)",
+    anjLicensePoker: "N° 0011-PO-2025-09-08-AGR-03 (Décision n° 2025-150)",
+    anjDecisionRef: "Décisions ANJ n° 2025-148 & n° 2025-150",
     anjDecisionUrl: "https://anj.fr/node/3613",
+    anjPokerDecisionUrl:
+      "https://anj.fr/sites/default/files/2025-07/D%C3%A9cision%202025-150_Renouvellement_Agr%C3%A9ment_PokerEnLigne_Betclic.pdf",
     verticals: ["sport", "poker"],
     verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 9.3,
+    editorialScore: 9.5,
+    scoreJustification:
+      "3,0/3 (agréments PS + PO renouvelés en juillet 2025) + 2,5/3 (remboursement en crédits Feebets non retirables à rejeu unique) + 2,0/2 (dépôt min. 10 € & virement SEPA instantané documenté) + 2,0/2 (apps iOS/Android, chat en direct 8h–minuit et courriel support@betclic.fr).",
     offerTitle: "1er pari perdant remboursé jusqu'à 100 € en Feebets*",
     offerSubtext:
       "Attribution en crédits de jeu non retirables (seul le gain net issu du rejeu des Feebets est encaissable).",
@@ -132,7 +152,7 @@ export const BOOKMAKERS: BookmakerItem[] = [
     minDepositEur: 10,
     payoutInfo: "Virement SEPA (instantané selon banque éligible & KYC)",
     sepaInstantSupported: true,
-    publicAppNote: "iOS & Android vérifiées",
+    publicAppNote: "iOS & Android publiées",
     affiliateUrl: "https://www.betclic.fr/",
     termsUrl: "https://www.betclic.fr/conditions-generales",
     payments: [
@@ -144,96 +164,52 @@ export const BOOKMAKERS: BookmakerItem[] = [
       "Virement Bancaire",
     ],
     strengths: [
-      "Agrément de paris sportifs renouvelé pour 5 ans par l'ANJ à compter de septembre 2025",
-      "Ergonomie mobile lisible avec paramétrage immédiat des limites hebdomadaires de dépôt et de mise",
-      "Service client joignable par messagerie instantanée (8h–minuit) et courriel (support@betclic.fr)",
+      "Agréments Paris Sportifs (2025-148) et Poker (2025-150) renouvelés pour 5 ans par l'ANJ",
+      "Paramétrage immédiat des limites hebdomadaires de dépôt et de mise dès la création du compte",
+      "Service client joignable par messagerie instantanée (8h–minuit) et courriel public",
     ],
     watchouts: [
-      "Les Feebets sont des crédits de jeu non retirables : la mise en Feebet n'est pas restituée dans le gain",
-      "Certains moyens de paiement prépayés peuvent être exclus de l'éligibilité à l'offre d'accueil selon les CGU",
+      "Les Feebets sont des crédits de jeu non retirables : la mise gratuite n'est pas restituée dans le gain",
+      "Certains moyens de paiement prépayés peuvent être exclus de l'éligibilité à l'offre selon les CGU",
     ],
     subScores: {
-      conformiteAnj: 9.6,
-      clarteBonus: 9.0,
-      paiementsSeuils: 9.3,
-      ergonomieSupport: 9.4,
+      agrementsModeration: 3.0,
+      modalitesOffre: 2.5,
+      depotsRetraits: 2.0,
+      transparenceSupport: 2.0,
     },
     auditDate: "06/12/2026",
     legalNotice:
       "*18+ uniquement. Nouveaux inscrits sur betclic.fr. Remboursement en crédits de jeu non retirables (Feebets) dans la limite fixée par l'offre en cours. Retraits soumis à vérification KYC et délais bancaires. Voir CGU sur betclic.fr.",
   },
   {
-    id: "parions-sport",
-    rank: 3,
-    name: "Parions Sport en Ligne",
-    legalEntity: "FDJ Online Betting and Gaming France (OBGF)",
-    domain: "enligne.parionssport.fdj.fr",
-    ribbon: "Opéré par FDJ OBGF • Seuil de Dépôt dès 5 €",
-    anjLicense: "N° 0064-PS-2025-01-23-AGR-00 (Paris Sportifs) & Poker",
-    anjDecisionRef: "Décisions ANJ n° 2025-024 & n° 2025-026 du 23/01/2025",
-    anjDecisionUrl: "https://www.anj.fr/node/3325",
-    verticals: ["sport", "poker"],
-    verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 9.2,
-    offerTitle: "Offre de bienvenue jusqu'à 100 € en crédits de jeu*",
-    offerSubtext:
-      "Crédits promotionnels non retirables soumis aux conditions d'éligibilité et de délai publiées sur le site officiel.",
-    refundType: "CRÉDITS DE JEU NON RETIRABLES (FREEBETS)",
-    minDepositEur: 5,
-    payoutInfo: "Virement SEPA après validation du compte joueur (KYC)",
-    sepaInstantSupported: true,
-    publicAppNote: "iOS & Android vérifiées",
-    affiliateUrl: "https://www.enligne.parionssport.fdj.fr/",
-    termsUrl:
-      "https://www.enligne.parionssport.fdj.fr/infos/reglements-et-conditions",
-    payments: [
-      "Carte Bancaire",
-      "Apple Pay",
-      "PayPal",
-      "Paysafecard",
-      "Virement Bancaire SEPA",
-    ],
-    strengths: [
-      "Exploité par la filiale dédiée FDJ Online Betting and Gaming France (agréments ANJ délivrés en janvier 2025)",
-      "Seuil minimum de dépôt fixé à 5 € permettant d'encadrer strictement de petits budgets récréatifs",
-      "Outils complets d'auto-modération et service d'assistance téléphonique non surtaxé",
-    ],
-    watchouts: [
-      "Bonus versé en crédits de jeu non encaissables directement (seul le bénéfice net d'un pari gagnant est retirable)",
-      "Vérification complète d'identité et d'IBAN obligatoire pour débloquer les virements sortants",
-    ],
-    subScores: {
-      conformiteAnj: 9.7,
-      clarteBonus: 9.0,
-      paiementsSeuils: 9.4,
-      ergonomieSupport: 8.9,
-    },
-    auditDate: "06/12/2026",
-    legalNotice:
-      "*Offre réservée aux personnes majeures (18+) pour une première ouverture de compte sur enligne.parionssport.fdj.fr. Crédits de jeu non retirables, valables selon la durée précisée au règlement officiel sur enligne.parionssport.fdj.fr.",
-  },
-  {
     id: "unibet",
-    rank: 4,
+    rank: 3,
     name: "Unibet",
-    legalEntity: "SPS Betting France Limited (Groupe FDJ OBGF)",
+    legalEntity:
+      "FDJ Online Betting and Gaming France (OBGF) / SPS Betting France Ltd",
     domain: "unibet.fr",
-    ribbon: "Catalogue Sport & Poker Agréé • BonusBet",
-    anjLicense:
-      "N° 0007-PS-2025-07-09-AGR-03 (Sport) & N° 0007-PO-2025-07-09-AGR-03 (Poker)",
-    anjDecisionRef: "Décisions ANJ n° 2025-128 & n° 2025-130 du 17/06/2025",
-    anjDecisionUrl: "https://www.anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+    ribbon: "Marque En Ligne du Groupe FDJ United • Sport & Poker",
+    anjLicenseSport:
+      "N° 0007-PS-2025-07-09-AGR-03 & OBGF N° 0064-PS-2025-01-23-AGR-00",
+    anjLicensePoker:
+      "N° 0007-PO-2025-07-09-AGR-03 & OBGF N° 0064-PO-2025-01-23-AGR-00",
+    anjDecisionRef: "Décisions ANJ n° 2025-128, 2025-130 & OBGF n° 2025-024",
+    anjDecisionUrl: "https://www.anj.fr/node/3540",
+    anjPokerDecisionUrl: "https://www.anj.fr/node/3325",
     verticals: ["sport", "poker"],
     verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 9.1,
+    editorialScore: 9.0,
+    scoreJustification:
+      "3,0/3 (agréments PS + PO actifs ; marque unique en ligne de FDJ Online Betting and Gaming France depuis la fusion de ParionsSport en Ligne vers Unibet en mars 2026) + 2,5/3 (remboursement en BonusBet non retirables) + 2,0/2 (dépôt min. 10 € & SEPA instantané disponible après KYC) + 1,5/2 (apps iOS/Android et centre d'aide officiel aide.unibet.fr référencé par l'ANJ).",
     offerTitle: "1er pari sportif perdant remboursé jusqu'à 100 € en BonusBet*",
     offerSubtext:
-      "Versement en BonusBet non retirables (éligibilité distincte possible sur l'univers Poker sous 60 jours).",
+      "Versement en BonusBet non retirables (regroupe désormais les activités en ligne Unibet et ex-ParionsSport en Ligne sous FDJ OBGF).",
     refundType: "CRÉDITS DE JEU NON RETIRABLES (FREEBETS)",
     minDepositEur: 10,
-    payoutInfo: "Virement SEPA (délai variable selon banque et statut KYC)",
+    payoutInfo: "Virement SEPA (instantané selon banque après validation KYC)",
     sepaInstantSupported: true,
-    publicAppNote: "iOS & Android vérifiées",
+    publicAppNote: "iOS & Android publiées",
     affiliateUrl: "https://www.unibet.fr/sport",
     termsUrl: "https://www.unibet.fr/promotions",
     payments: [
@@ -242,49 +218,53 @@ export const BOOKMAKERS: BookmakerItem[] = [
       "PayPal",
       "Paysafecard",
       "Skrill",
-      "Virement Bancaire",
+      "Virement Bancaire SEPA",
     ],
     strengths: [
-      "Agréments ANJ Paris Sportifs et Poker renouvelés en juin 2025 pour une durée de cinq ans",
-      "Portefeuille commun permettant de gérer ses limites de jeu sur le Sport et le Poker",
-      "Centre d'aide détaillé (aide.unibet.fr) expliquant le fonctionnement des BonusBet",
+      "Exploité au registre ANJ sous FDJ Online Betting and Gaming France (suite au regroupement Unibet / ParionsSport en Ligne de mars 2026)",
+      "Portefeuille unique permettant de gérer ses plafonds de modération sur les paris sportifs et le poker",
+      "Centre d'aide public détaillé (aide.unibet.fr) référencé sur l'annuaire officiel des services clients ANJ",
     ],
     watchouts: [
       "Les BonusBet ne sont pas retirables en espèces (seul le gain net au-delà de la mise gratuite est crédité en solde réel)",
-      "Délai de traitement documentaire KYC pouvant différer le premier retrait bancaire",
+      "Validation complète des justificatifs KYC requise avant l'exécution des virements sortants",
     ],
     subScores: {
-      conformiteAnj: 9.5,
-      clarteBonus: 8.9,
-      paiementsSeuils: 9.0,
-      ergonomieSupport: 9.0,
+      agrementsModeration: 3.0,
+      modalitesOffre: 2.5,
+      depotsRetraits: 2.0,
+      transparenceSupport: 1.5,
     },
     auditDate: "06/12/2026",
     legalNotice:
-      "*Interdit aux moins de 18 ans. Offre nouveaux clients sur unibet.fr soumise aux conditions d'éligibilité, de dépôt et de délai (60 jours) consultables sur unibet.fr/promotions.",
+      "*Interdit aux moins de 18 ans. Offre nouveaux clients sur unibet.fr (opéré par FDJ Online Betting and Gaming France) soumise aux conditions d'éligibilité, de dépôt et de délai consultables sur unibet.fr/promotions.",
   },
   {
     id: "pmu",
-    rank: 5,
+    rank: 4,
     name: "PMU Sport & Poker",
     legalEntity: "GIE Pari Mutuel Urbain (PMU)",
     domain: "pmu.fr",
-    ribbon: "Opérateur Historique Agréé • Offre Sport ou Poker",
-    anjLicense:
-      "N° 0002-PS-2025-09-08-AGR-03 (Sport) & N° 0002-PO-2025-09-08-AGR-03 (Poker)",
-    anjDecisionRef: "Décision ANJ n° 2025-125 du 17 juin 2025",
+    ribbon: "Opérateur Agréé • Offre Paris Sportifs en Cash (2 Tranches)",
+    anjLicenseSport: "N° 0002-PS-2025-09-08-AGR-03 (Décision n° 2025-125)",
+    anjLicensePoker: "N° 0002-PO-2025-09-08-AGR-03 (Décision n° 2025-127)",
+    anjDecisionRef: "Décisions ANJ n° 2025-125 & n° 2025-127 du 17/06/2025",
     anjDecisionUrl: "https://anj.fr/node/3537",
+    anjPokerDecisionUrl:
+      "https://www.anj.fr/sites/default/files/2025-06/D%C3%A9cision%202025-127_Renouvellement_Agr%C3%A9ment_PokerEnLigne_PMU.pdf",
     verticals: ["sport", "poker"],
     verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 8.9,
+    editorialScore: 9.0,
+    scoreJustification:
+      "3,0/3 (agréments PS n° 2025-125 et PO n° 2025-127 renouvelés jusqu'en 2030) + 2,5/3 (remboursement en Cash fractionné en tranches soumis à validation KYC sous 30 jours, offre unique non cumulable) + 1,5/2 (dépôt min. 10 € & virement SEPA standard) + 2,0/2 (apps iOS/Android, chat, téléphone et courriel).",
     offerTitle: "Offre de bienvenue Paris Sportifs jusqu'à 100 €*",
     offerSubtext:
-      "Modalités de remboursement (tranches et validation du compte sous 30 jours) détaillées sur pmu.fr/sport.",
+      "Remboursement soumis au fractionnement contractuel et à la validation définitive du compte joueur sous 30 jours (voir pmu.fr/sport).",
     refundType: "REMBOURSEMENT CASH (APRÈS KYC)",
     minDepositEur: 10,
     payoutInfo: "Virement SEPA standard (24h à 72h ouvrées après KYC)",
     sepaInstantSupported: false,
-    publicAppNote: "iOS & Android vérifiées",
+    publicAppNote: "iOS & Android publiées",
     affiliateUrl: "https://www.pmu.fr/sport/",
     termsUrl: "https://www.pmu.fr/sport/bonus-paris-sportifs/",
     payments: [
@@ -296,45 +276,50 @@ export const BOOKMAKERS: BookmakerItem[] = [
       "Virement SEPA",
     ],
     strengths: [
-      "Agrément de paris sportifs renouvelé par décision ANJ n° 2025-125 jusqu'en septembre 2030",
-      "Conditions contractuelles explicites concernant le fractionnement éventuel du remboursement à la validation KYC",
-      "Dispositifs rigoureux d'accompagnement et de prévention du jeu excessif",
+      "Agréments Paris Sportifs (2025-125) et Poker (2025-127) renouvelés par l'ANJ jusqu'en septembre 2030",
+      "Conditions contractuelles explicites sur les étapes de validation des pièces justificatives",
+      "Service client complet (téléphone, messagerie et formulaire) et outils rigoureux de modération",
     ],
     watchouts: [
-      "Une seule offre de bienvenue sélectionnable à l'ouverture du compte (non cumulable entre univers)",
+      "Une seule offre de bienvenue sélectionnable à l'ouverture du compte (non cumulable entre Sport et Poker)",
       "Délais de virement bancaire standard dépendant des jours ouvrés interbancaires",
     ],
     subScores: {
-      conformiteAnj: 9.6,
-      clarteBonus: 8.9,
-      paiementsSeuils: 8.6,
-      ergonomieSupport: 8.7,
+      agrementsModeration: 3.0,
+      modalitesOffre: 2.5,
+      depotsRetraits: 1.5,
+      transparenceSupport: 2.0,
     },
     auditDate: "06/12/2026",
     legalNotice:
-      "*Réservé aux majeurs (+18) pour toute première ouverture de compte sur pmu.fr. L'offre Paris Sportifs est soumise à la confirmation définitive du compte joueur (pièces justificatives validées dans les délais requis). Voir règlement sur pmu.fr/sport/bonus-paris-sportifs/.",
+      "*Réservé aux majeurs (+18) pour toute première ouverture de compte sur pmu.fr. L'offre Paris Sportifs est soumise à la confirmation définitive du compte joueur dans les délais requis. Voir règlement complet sur pmu.fr/sport/bonus-paris-sportifs/.",
   },
   {
     id: "bwin",
-    rank: 6,
+    rank: 5,
     name: "bwin France",
     legalEntity: "B.E.S. SAS",
     domain: "bwin.fr",
-    ribbon: "Paris Sportifs en Direct & Poker Agréé",
-    anjLicense: "N° 0001-PS-2025-09-08-AGR-03 (Paris Sportifs) & Poker",
-    anjDecisionRef: "Décision ANJ n° 2025-146 du 24 juillet 2025",
-    anjDecisionUrl: "https://www.anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+    ribbon: "Agréments ANJ Renouvelés Juillet 2025 • Sport & Poker",
+    anjLicenseSport: "N° 0001-PS-2025-09-08-AGR-03 (Décision n° 2025-146)",
+    anjLicensePoker: "N° 0001-PO-2025-09-08-AGR-03 (Décision n° 2025-147)",
+    anjDecisionRef: "Décisions ANJ n° 2025-146 & n° 2025-147 du 24/07/2025",
+    anjDecisionUrl:
+      "https://anj.fr/sites/default/files/2025-07/D%C3%A9cision%202025-146_Renouvellement_Agr%C3%A9ment_ParisSportifsEnLigne_BES.pdf",
+    anjPokerDecisionUrl: "https://www.anj.fr/node/3612",
     verticals: ["sport", "poker"],
     verticalLabels: ["Paris Sportifs", "Poker en ligne"],
-    editorialScore: 8.7,
+    editorialScore: 8.5,
+    scoreJustification:
+      "3,0/3 (agréments PS n° 2025-146 et PO n° 2025-147 renouvelés pour 5 ans à B.E.S. SAS) + 2,5/3 (jeton de pari gratuit non retirable à rejeu unique) + 1,5/2 (dépôt min. 10 € & virement SEPA standard après KYC) + 1,5/2 (apps iOS/Android et assistance via centre d'aide/formulaire).",
     offerTitle: "Jusqu'à 100 € en jeton de pari gratuit (1er pari perdant)*",
     offerSubtext:
-      "Attribution sous forme de jeton de pari non retirable soumis aux conditions d'éligibilité de bwin.fr.",
+      "Attribution sous forme de jeton de pari non retirable soumis aux conditions d'éligibilité publiées sur bwin.fr.",
     refundType: "CRÉDITS DE JEU NON RETIRABLES (FREEBETS)",
     minDepositEur: 10,
     payoutInfo: "Virement SEPA standard (24h à 72h ouvrées après KYC)",
     sepaInstantSupported: false,
-    publicAppNote: "iOS & Android vérifiées",
+    publicAppNote: "iOS & Android publiées",
     affiliateUrl: "https://www.bwin.fr/",
     termsUrl: "https://www.bwin.fr/fr/engage/lan/pm/sports/general-terms",
     payments: [
@@ -346,23 +331,80 @@ export const BOOKMAKERS: BookmakerItem[] = [
       "Virement SEPA",
     ],
     strengths: [
-      "Exploité en France par la société B.E.S. SAS sous agrément ANJ renouvelé en juillet 2025",
-      "Interface claire pour le suivi des rencontres sportives et l'accès conjoint au poker en ligne",
-      "Paramétrage accessible des limites de dépôt, de mise et d'auto-exclusion temporaire",
+      "Exploité en France par B.E.S. SAS sous agréments ANJ n° 2025-146 (Sport) et n° 2025-147 (Poker)",
+      "Interface unifiée permettant d'encadrer ses limites de dépôt et de mise sur le Sport et le Poker",
+      "Dispositifs d'auto-exclusion temporaire ou définitive accessibles depuis le profil joueur",
     ],
     watchouts: [
       "Jeton de pari non encaissable directement (seul le gain net éventuel est versé en argent réel)",
       "Délai de traitement des retraits soumis à la vérification préalable des documents KYC",
     ],
     subScores: {
-      conformiteAnj: 9.4,
-      clarteBonus: 8.6,
-      paiementsSeuils: 8.5,
-      ergonomieSupport: 8.5,
+      agrementsModeration: 3.0,
+      modalitesOffre: 2.5,
+      depotsRetraits: 1.5,
+      transparenceSupport: 1.5,
     },
     auditDate: "06/12/2026",
     legalNotice:
       "*18+ uniquement. Nouveaux inscrits sur bwin.fr. Jeton de pari gratuit non retirable soumis à durée de validité et restrictions de marché précisées dans les conditions générales sur bwin.fr.",
+  },
+  {
+    id: "pokerstars",
+    rank: 6,
+    name: "PokerStars Sports & Poker",
+    legalEntity: "Reel Malta Limited",
+    domain: "pokerstars.fr",
+    ribbon: "Compte Unique Poker & Paris Sportifs • Agréments 2025–2030",
+    anjLicenseSport: "N° 0006-PS-2025-05-15-AGR-02 (Décision n° 2025-115)",
+    anjLicensePoker: "N° 0006-PO-2025-06-25-AGR-03 (Décision n° 2025-116)",
+    anjDecisionRef: "Décisions ANJ n° 2025-115 & n° 2025-116 du 15/05/2025",
+    anjDecisionUrl:
+      "https://www.anj.fr/sites/default/files/2025-05/D%C3%A9cision%202025-115_Renouvellement_Agr%C3%A9ment_ParisSportifsEnLigne_REEL%20MALTA.pdf",
+    anjPokerDecisionUrl:
+      "https://anj.fr/sites/default/files/2025-05/D%C3%A9cision%202025-116_Renouvellement_Agr%C3%A9ment_PokerEnLigne_REEL%20MALTA.pdf",
+    verticals: ["sport", "poker"],
+    verticalLabels: ["Paris Sportifs", "Poker en ligne"],
+    editorialScore: 8.0,
+    scoreJustification:
+      "3,0/3 (agréments PS n° 2025-115 et PO n° 2025-116 renouvelés en mai 2025 à Reel Malta Limited) + 2,0/3 (bonus 1er dépôt jusqu'à 100 € libérable par paliers de points d'échange sous 30 jours après vérification KYC, non cumulable entre produits) + 1,5/2 (dépôt min. 10 € & virement SEPA standard) + 1,5/2 (apps iOS/Android et assistance via centre d'aide en ligne).",
+    offerTitle: "Bonus 1er dépôt jusqu'à 100 € (Poker ou Paris Sportifs)*",
+    offerSubtext:
+      "Dépôt min. 10 € : déblocage progressif par paliers sous 30 jours après vérification KYC selon l'offre choisie sur pokerstars.fr.",
+    refundType: "BONUS DÉBLOCABLE PAR PALIERS (SOUS CONDITIONS)",
+    minDepositEur: 10,
+    payoutInfo: "Virement SEPA standard (après validation complète KYC)",
+    sepaInstantSupported: false,
+    publicAppNote: "iOS & Android publiées",
+    affiliateUrl: "https://www.pokerstars.fr/sports/",
+    termsUrl: "https://www.pokerstars.fr/poker/promotions/bonus/",
+    payments: [
+      "Carte Bancaire",
+      "Apple Pay",
+      "PayPal",
+      "Paysafecard",
+      "Skrill",
+      "Neteller",
+      "Virement SEPA",
+    ],
+    strengths: [
+      "Agréments Paris Sportifs (2025-115) et Poker (2025-116) renouvelés pour 5 ans à Reel Malta Limited",
+      "Solde et limites de jeu unifiés entre pokerstars.fr et la rubrique Paris Sportifs",
+      "Conditions détaillées sur les paliers d'échange et l'obligation de vérification préalable du compte",
+    ],
+    watchouts: [
+      "Une seule offre de premier dépôt applicable par nouveau joueur sur l'ensemble des produits PokerStars",
+      "Déblocage par paliers soumis à des conditions d'activité dans un délai strict de 30 jours",
+    ],
+    subScores: {
+      agrementsModeration: 3.0,
+      modalitesOffre: 2.0,
+      depotsRetraits: 1.5,
+      transparenceSupport: 1.5,
+    },
+    auditDate: "06/12/2026",
+    legalNotice:
+      "*18+ uniquement. Nouveaux déposants sur pokerstars.fr (dépôt min. 10 €). Vérification d'identité obligatoire. Une seule offre de premier dépôt par joueur ; libération soumise aux conditions et délais de 30 jours publiés sur pokerstars.fr.",
   },
 ];
 
@@ -375,27 +417,27 @@ export const EDITORIAL_FAQS = [
   },
   {
     question:
-      "Quelles catégories d'opérateurs sont comparées sur HexaCote.com ?",
+      "La rémunération affiliée influence-t-elle la sélection et le classement des opérateurs ?",
     answer:
-      "HexaCote.com compare exclusivement les offres de paris sportifs en ligne et de poker en ligne proposées sur des domaines en .fr par des sociétés titulaires d'un agrément ANJ actif. Les casinos en ligne (machines à sous, roulette, blackjack, crash games) sont strictement interdits en France et exclus de ce site.",
+      "Conformément à l'article L. 111-7 du Code de la consommation, nous précisons que HexaCote.com présente un panel non exhaustif de 6 opérateurs titulaires d'un agrément ANJ actif (sur 17 opérateurs agréés en France). L'existence d'accords d'affiliation et de commissions commerciales peut influer sur la sélection des opérateurs présentés ainsi que sur leur ordre d'affichage par défaut (« Ordre de présentation »), en particulier à score égal. En revanche, la rémunération ne modifie jamais le calcul arithmétique du score documentaire sur 10 points et aucun opérateur dépourvu d'agrément ANJ ne peut être référencé.",
   },
   {
     question:
-      "Quelle est la différence entre un remboursement Cash, un Bonus sous conditions et un Freebet ?",
+      "Pourquoi ParionsSport en Ligne n'apparaît-il plus séparément d'Unibet en 2026 ?",
     answer:
-      "Un remboursement en Cash crédite votre solde en argent réel (retirable uniquement après validation complète de vos pièces d'identité et RIB — procédure KYC). Un crédit de jeu non retirable (Freebet, Feebet, BonusBet ou jeton de pari) doit obligatoirement être rejoué : si le pari placé avec ce crédit est gagnant, seul le gain net (gain total moins la valeur faciale du crédit) est crédité en argent réel. Les conditions exactes varient selon chaque opérateur et doivent toujours être vérifiées sur le règlement officiel lié.",
+      "À la suite de la réorganisation des activités en ligne en concurrence du groupe FDJ United et de la migration finalisée fin mars 2026, les comptes et activités en ligne de ParionsSport en Ligne ont été regroupés sous la marque Unibet (unibet.fr), rattachée au pôle FDJ Online Betting and Gaming France (OBGF) au registre public de l'ANJ (aux côtés de ParionsSport Point de Vente qui demeure dédié au réseau physique).",
   },
   {
     question:
-      "Pourquoi les délais de retrait et le TRJ varient-ils d'un joueur ou d'un match à l'autre ?",
+      "Quelle est la différence entre un remboursement Cash, un Freebet et un bonus par paliers ?",
     answer:
-      "En France, l'article L. 322-9-2 du Code de la sécurité intérieure plafonne le taux de retour aux joueurs (TRJ) moyen légal des paris sportifs afin de limiter les risques d'addiction ; la marge appliquée sur une rencontre dépend du sport et du type de pari. Quant aux retraits par virement SEPA, leur rapidité dépend systématiquement de la validation préalable du dossier KYC par l'opérateur, de la méthode de paiement utilisée et des délais interbancaires de votre établissement financier.",
+      "Un remboursement en Cash crédite votre solde en argent réel (retirable uniquement après validation complète de vos pièces d'identité et RIB — procédure KYC). Un crédit de jeu non retirable (Freebet, Feebet, BonusBet ou jeton de pari) doit être rejoué : seul le gain net (gain total moins la mise gratuite) est crédité en argent réel. Un bonus par paliers se débloque progressivement en fonction de votre activité dans un délai limité (souvent 30 jours). Vérifiez systématiquement le règlement officiel lié sur chaque carte.",
   },
   {
     question:
-      "Quel est le modèle économique d'HexaCote.com (Transparence Google Ads & Affiliation) ?",
+      "Comment est calculé le score documentaire sur 10 points ?",
     answer:
-      "HexaCote.com est un site d'information gratuit qui n'encaisse aucune mise et ne gère aucun compte joueur. Lorsqu'un utilisateur majeur (+18) clique sur un lien sortant balisé rel=\"sponsored\" et ouvre un compte chez un opérateur agréé, l'éditeur peut percevoir une commission publicitaire. Consultez notre grille documentaire dans nos Conditions d'Utilisation.",
+      "Notre score sur 10 additionne quatre critères strictement documentaires et vérifiables publiquement : (1) Agréments ANJ Sport & Poker actifs sur compte unique (sur 3 pts), (2) Nature contractuelle de l'offre de bienvenue (sur 3 pts : 3,0 pour Cash sans rejeu après KYC, 2,5 pour Freebet à rejeu unique, 2,0 pour bonus par paliers), (3) Seuil de dépôt minimum <= 10 € et virement SEPA instantané documenté (sur 2 pts), et (4) Applications mobiles publiées et diversité des canaux publics de support client (sur 2 pts). Ce score ne mesure jamais une probabilité de gain.",
   },
   {
     question:

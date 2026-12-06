@@ -16,8 +16,8 @@ import {
   X,
 } from "lucide-react";
 
-type FilterCategory = "all" | "sport" | "poker" | "cash" | "lowdeposit";
-type SortOption = "rank" | "score" | "deposit";
+type FilterCategory = "all" | "sport" | "poker" | "cash" | "sepainstant";
+type SortOption = "rank" | "score" | "alpha";
 
 export const ComparatorBoard: React.FC = () => {
   const [filter, setFilter] = useState<FilterCategory>("all");
@@ -33,13 +33,14 @@ export const ComparatorBoard: React.FC = () => {
       if (filter === "all") return true;
       if (filter === "cash")
         return item.refundType === "REMBOURSEMENT CASH (APRÈS KYC)";
-      if (filter === "lowdeposit") return item.minDepositEur <= 5;
+      if (filter === "sepainstant") return item.sepaInstantSupported;
       return item.verticals.includes(filter);
     });
 
     return [...filtered].sort((a, b) => {
-      if (sortBy === "score") return b.editorialScore - a.editorialScore;
-      if (sortBy === "deposit") return a.minDepositEur - b.minDepositEur;
+      if (sortBy === "score")
+        return b.editorialScore - a.editorialScore || a.rank - b.rank;
+      if (sortBy === "alpha") return a.name.localeCompare(b.name, "fr");
       return a.rank - b.rank;
     });
   }, [filter, sortBy]);
@@ -62,18 +63,18 @@ export const ComparatorBoard: React.FC = () => {
   );
 
   const filterButtons: { key: FilterCategory; label: string }[] = [
-    { key: "all", label: `Tous les opérateurs (${BOOKMAKERS.length})` },
+    { key: "all", label: `Panel sélectionné (${BOOKMAKERS.length})` },
     { key: "sport", label: "Paris Sportifs (.fr)" },
     { key: "poker", label: "Poker en Ligne (.fr)" },
-    { key: "cash", label: "Remboursement Cash (sous conditions)" },
-    { key: "lowdeposit", label: "Dépôt dès 5 €" },
+    { key: "cash", label: "Remboursement Cash (après KYC)" },
+    { key: "sepainstant", label: "SEPA Instantané (après KYC)" },
   ];
 
   return (
     <section id="classement" className="py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Filter & Sort Bar */}
-        <div className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-ivory-300 bg-white p-4 shadow-sm lg:flex-row lg:items-center">
+        <div className="mb-4 flex flex-col justify-between gap-4 rounded-2xl border border-ivory-300 bg-white p-4 shadow-sm lg:flex-row lg:items-center">
           <div className="flex flex-wrap gap-2">
             {filterButtons.map((btn) => {
               const active = filter === btn.key;
@@ -107,29 +108,28 @@ export const ComparatorBoard: React.FC = () => {
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-2 text-xs font-bold text-marine-900 focus:outline-none focus:ring-2 focus:ring-racing-600 sm:text-[13px]"
             >
-              <option value="rank">Ordre éditorial</option>
+              <option value="rank">Ordre de présentation (partenaires)</option>
               <option value="score">Score documentaire (/10)</option>
-              <option value="deposit">Dépôt minimum croissant</option>
+              <option value="alpha">Ordre alphabétique (A–Z)</option>
             </select>
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600">
-          <span>
-            {visibleOperators.length} opérateur
-            {visibleOperators.length > 1 ? "s" : ""} référencé
-            {visibleOperators.length > 1 ? "s" : ""} (Paris Sportifs &amp; Poker en ligne uniquement)
-          </span>
-          <span>
-            Les notes sur 10 reflètent notre{" "}
-            <Link
-              href="/terms-and-conditions"
-              className="font-bold text-[#003189] underline"
-            >
-              grille documentaire publique
-            </Link>{" "}
-            et ne garantissent aucun gain.
-          </span>
+        {/* Mandatory Ranking & Selection Transparency Notice (Art. L. 111-7 Code de la consommation) */}
+        <div className="mb-5 rounded-xl border border-ivory-300 bg-white px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+          <strong className="text-marine-900">
+            Information sur le classement :
+          </strong>{" "}
+          Panel non exhaustif de {visibleOperators.length} opérateur
+          {visibleOperators.length > 1 ? "s" : ""} agréé
+          {visibleOperators.length > 1 ? "s" : ""} ANJ (sur 17 opérateurs agréés en France). La rémunération affiliée peut influer sur la sélection et l&apos;ordre de présentation par défaut (notamment à score égal), mais les{" "}
+          <Link
+            href="/terms-and-conditions"
+            className="font-bold text-[#003189] underline"
+          >
+            scores documentaires (/10)
+          </Link>{" "}
+          reposent uniquement sur notre barème factuel public et ne garantissent aucun gain.
         </div>
 
         {/* Cards List */}
@@ -149,7 +149,7 @@ export const ComparatorBoard: React.FC = () => {
                     : "border border-ivory-300 shadow-sm"
                 }`}
               >
-                {/* Top Ribbon with Direct Official ANJ Decision Link */}
+                {/* Top Ribbon with Direct Official ANJ Decision Links */}
                 <div
                   className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2 text-xs font-bold ${
                     isTopFeatured
@@ -160,18 +160,20 @@ export const ComparatorBoard: React.FC = () => {
                   <span>
                     {op.ribbon} •{" "}
                     <span className="font-normal text-slate-600">
-                      Entité : {op.legalEntity}
+                      Titulaire ANJ : {op.legalEntity}
                     </span>
                   </span>
-                  <a
-                    href={op.anjDecisionUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#003189] underline hover:text-racing-700"
-                  >
-                    {op.anjDecisionRef}
-                    <ExternalLink className="size-3" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={op.anjDecisionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#003189] underline hover:text-racing-700"
+                    >
+                      {op.anjDecisionRef}
+                      <ExternalLink className="size-3" />
+                    </a>
+                  </div>
                 </div>
 
                 {/* Main 4-Column Row */}
@@ -239,12 +241,12 @@ export const ComparatorBoard: React.FC = () => {
                     </a>
                   </div>
 
-                  {/* Col 3: Documented Editorial Score & Verifiable Conditions */}
+                  {/* Col 3: Documented Score & Verifiable Conditions */}
                   <div className="border-t border-ivory-200 pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
                     <div className="mb-2.5 flex items-baseline justify-between gap-2">
                       <div>
                         <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          Score Éditorial
+                          Score Documentaire
                         </span>
                         <span className="font-mono text-2xl font-extrabold text-marine-900">
                           {op.editorialScore.toFixed(1).replace(".", ",")}
@@ -255,7 +257,7 @@ export const ComparatorBoard: React.FC = () => {
                         </span>
                       </div>
                       <span className="rounded bg-ivory-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
-                        Relevé {op.auditDate}
+                        Vérifié {op.auditDate}
                       </span>
                     </div>
 
@@ -310,7 +312,7 @@ export const ComparatorBoard: React.FC = () => {
                         aria-expanded={isExpanded}
                         className="inline-flex items-center justify-center gap-1 rounded-lg border border-ivory-300 bg-ivory-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:border-marine-900 hover:text-marine-900"
                       >
-                        Fiche ANJ
+                        Preuves ANJ
                         {isExpanded ? (
                           <ChevronUp className="size-3.5" />
                         ) : (
@@ -346,46 +348,53 @@ export const ComparatorBoard: React.FC = () => {
                   } border-t border-ivory-200 bg-ivory-50/80 px-5 py-5 lg:px-6`}
                 >
                   <div className="grid gap-6 md:grid-cols-3">
-                    {/* Sub-scores */}
+                    {/* Objective Additive Sub-scores */}
                     <div>
                       <h4 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-marine-900">
-                        Décomposition Grille Éditoriale (/10)
+                        Calcul Factuel du Score ({op.editorialScore.toFixed(1).replace(".", ",")} / 10)
                       </h4>
                       <div className="space-y-2.5 text-xs">
                         {[
                           {
-                            label: "Conformité & Outils Modération (30%)",
-                            val: op.subScores.conformiteAnj,
+                            label: "Agréments ANJ PS + PO",
+                            val: op.subScores.agrementsModeration,
+                            max: 3,
                           },
                           {
-                            label: "Clarté Règlement Bonus (30%)",
-                            val: op.subScores.clarteBonus,
+                            label: "Modalités Offre d'Accueil",
+                            val: op.subScores.modalitesOffre,
+                            max: 3,
                           },
                           {
-                            label: "Seuils Dépôt & Paiements (20%)",
-                            val: op.subScores.paiementsSeuils,
+                            label: "Dépôt Min. & Virement SEPA",
+                            val: op.subScores.depotsRetraits,
+                            max: 2,
                           },
                           {
-                            label: "Ergonomie & Support Client (20%)",
-                            val: op.subScores.ergonomieSupport,
+                            label: "Apps & Canaux Support",
+                            val: op.subScores.transparenceSupport,
+                            max: 2,
                           },
                         ].map((row) => (
                           <div key={row.label}>
                             <div className="mb-1 flex justify-between font-semibold text-slate-700">
                               <span>{row.label}</span>
                               <span className="font-mono font-bold text-marine-900">
-                                {row.val.toFixed(1).replace(".", ",")}/10
+                                {row.val.toFixed(1).replace(".", ",")} / {row.max}
                               </span>
                             </div>
                             <div className="h-1.5 w-full overflow-hidden rounded-full bg-ivory-200">
                               <div
                                 className="h-full rounded-full bg-racing-600"
-                                style={{ width: `${row.val * 10}%` }}
+                                style={{ width: `${(row.val / row.max) * 100}%` }}
                               />
                             </div>
                           </div>
                         ))}
                       </div>
+                      <p className="mt-2.5 text-[11px] leading-relaxed text-slate-600">
+                        {op.scoreJustification}
+                      </p>
                     </div>
 
                     {/* Strengths & Watchouts */}
@@ -409,10 +418,10 @@ export const ComparatorBoard: React.FC = () => {
                       </ul>
                     </div>
 
-                    {/* Verified Payments & ANJ Registry */}
+                    {/* Verified Payments & Both Official ANJ Licenses */}
                     <div>
                       <h4 className="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-marine-900">
-                        Moyens de Paiement &amp; Agrément Officiel
+                        Moyens de Paiement &amp; Décisions ANJ
                       </h4>
                       <div className="flex flex-wrap gap-1.5">
                         {op.payments.map((pay) => (
@@ -424,21 +433,30 @@ export const ComparatorBoard: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                      <div className="mt-3 flex items-start gap-2 rounded-lg border border-racing-600/20 bg-racing-50 p-2.5 text-[11px] text-racing-800">
+                      <div className="mt-3 flex items-start gap-2 rounded-lg border border-racing-600/20 bg-racing-50 p-2.5 text-[11px] leading-relaxed text-racing-800">
                         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-racing-600" />
                         <div>
                           <strong>Titulaire :</strong> {op.legalEntity}
                           <br />
-                          <strong>Licence :</strong> {op.anjLicense} (
+                          <strong>Sport :</strong>{" "}
                           <a
                             href={op.anjDecisionUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline"
                           >
-                            source anj.fr
+                            {op.anjLicenseSport}
                           </a>
-                          )
+                          <br />
+                          <strong>Poker :</strong>{" "}
+                          <a
+                            href={op.anjPokerDecisionUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline"
+                          >
+                            {op.anjLicensePoker}
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -525,7 +543,7 @@ export const ComparatorBoard: React.FC = () => {
                 <tbody className="divide-y divide-ivory-200">
                   <tr>
                     <th className="bg-ivory-50/60 p-3 font-bold text-slate-700">
-                      Score Éditorial
+                      Score Documentaire
                     </th>
                     {comparedItems.map((op) => (
                       <td key={op.id} className="p-3 font-mono font-extrabold text-marine-900">
@@ -583,11 +601,12 @@ export const ComparatorBoard: React.FC = () => {
                   </tr>
                   <tr>
                     <th className="bg-ivory-50/60 p-3 font-bold text-slate-700">
-                      Agrément ANJ Actif
+                      Agréments ANJ Actifs
                     </th>
                     {comparedItems.map((op) => (
                       <td key={op.id} className="p-3 font-mono text-[11px] text-slate-600">
-                        {op.anjLicense}
+                        <div>{op.anjLicenseSport}</div>
+                        <div className="mt-0.5">{op.anjLicensePoker}</div>
                       </td>
                     ))}
                   </tr>

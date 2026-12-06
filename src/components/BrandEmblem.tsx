@@ -39,14 +39,14 @@ export const BrandEmblem: React.FC<BrandEmblemProps> = ({ id, name }) => {
           </span>
         </div>
       );
-    case "parions-sport":
+    case "pokerstars":
       return (
-        <div className="flex h-16 w-28 shrink-0 flex-col items-center justify-center rounded-xl bg-[#003da5] px-2.5 text-center shadow-inner ring-1 ring-black/5">
-          <span className="text-[11px] font-black uppercase leading-tight tracking-tight text-white">
-            PARIONS SPORT
+        <div className="flex h-16 w-28 shrink-0 flex-col items-center justify-center rounded-xl bg-[#141416] px-2.5 text-center shadow-inner ring-1 ring-black/10">
+          <span className="text-[11px] font-black uppercase leading-tight tracking-wider text-white">
+            POKER<span className="text-[#d71920]">STARS</span>
           </span>
-          <span className="mt-1 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest text-amber-300">
-            EN LIGNE · FDJ
+          <span className="mt-1 rounded bg-[#d71920]/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest text-[#ff6b6b]">
+            SPORTS &amp; POKER
           </span>
         </div>
       );
