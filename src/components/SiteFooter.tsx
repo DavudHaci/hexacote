@@ -24,11 +24,17 @@ export const SiteFooter: React.FC = () => {
               </span>
             </Link>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Observatoire et comparateur éditorial indépendant dédié exclusivement aux opérateurs de paris sportifs, paris hippiques et poker en ligne titulaires d&apos;un agrément délivré par l&apos;Autorité Nationale des Jeux (ANJ) en France.
+              Comparateur privé et indépendant dédié aux opérateurs de paris sportifs et de poker en ligne titulaires d&apos;un agrément délivré par l&apos;Autorité Nationale des Jeux (ANJ) en France. HexaCote.com n&apos;est ni affilié, ni approuvé par l&apos;ANJ.
             </p>
             <p className="mt-3 text-[11px] text-slate-400">
               Édité par {PORTAL_META.publisher.entityName} ({PORTAL_META.publisher.legalStatus}) •{" "}
-              {PORTAL_META.publisher.address}
+              {PORTAL_META.publisher.address} • Contact :{" "}
+              <a
+                href={`mailto:${PORTAL_META.publisher.contactEmail}`}
+                className="underline hover:text-white"
+              >
+                {PORTAL_META.publisher.contactEmail}
+              </a>
             </p>
           </div>
 
@@ -40,17 +46,17 @@ export const SiteFooter: React.FC = () => {
             <ul className="mt-3 space-y-2 text-xs font-semibold sm:text-sm">
               <li>
                 <Link href="/#classement" className="hover:text-white">
-                  Comparateur Opérateurs ANJ
+                  Comparatif des Opérateurs Agréés
                 </Link>
               </li>
               <li>
                 <Link href="/#simulateurs" className="hover:text-white">
-                  Calculateur TRJ &amp; Budget Loisir
+                  Simulateurs Mathématiques
                 </Link>
               </li>
               <li>
                 <Link href="/#methodologie" className="hover:text-white">
-                  Protocole de Notation
+                  Grille Documentaire
                 </Link>
               </li>
               <li>
@@ -84,7 +90,7 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <Link href="/terms-and-conditions" className="hover:text-white">
-                  Conditions d&apos;Utilisation (CGU)
+                  Conditions d&apos;Utilisation &amp; Scores
                 </Link>
               </li>
               <li>
@@ -110,18 +116,18 @@ export const SiteFooter: React.FC = () => {
           </div>
         </div>
 
-        {/* Official French Regulatory Logos Strip */}
+        {/* Official Public Help & Regulatory Information Links */}
         <div className="mt-8 flex flex-wrap items-center gap-3 border-y border-slate-800 py-5">
           <a
             href="https://anj.fr/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Autorité Nationale des Jeux (ANJ)"
+            aria-label="Consulter le site public de l'ANJ"
             className="flex h-12 items-center rounded-xl bg-white px-3.5 shadow-sm transition hover:opacity-90"
           >
             <img
               src="/compliance/anj.webp"
-              alt="ANJ - Autorité Nationale des Jeux"
+              alt="Information registre public ANJ"
               className="h-8 w-auto max-w-[125px] object-contain"
             />
           </a>
@@ -181,9 +187,9 @@ export const SiteFooter: React.FC = () => {
 
           <p>
             <strong className="text-slate-200">
-              Déclaration d&apos;indépendance et d&apos;affiliation (Google Ads Compliance) :
+              Déclaration d&apos;indépendance et d&apos;affiliation :
             </strong>{" "}
-            HexaCote.com n&apos;est pas un opérateur de jeux en ligne, n&apos;accepte aucun dépôt et ne réalise aucune prise de pari. Tous les liens sortants mènent exclusivement vers des sites en <code>.fr</code> titulaires d&apos;un agrément ANJ en cours de validité. Une commission partenaire peut être perçue lors d&apos;une inscription via nos liens, sans coût additionnel pour l&apos;utilisateur. Ne misez jamais d&apos;argent que vous ne pouvez pas vous permettre de perdre.
+            HexaCote.com n&apos;est pas un opérateur de jeux en ligne, n&apos;accepte aucun dépôt, ne réalise aucune prise de pari et n&apos;est aucunement rattaché à l&apos;Autorité Nationale des Jeux (les logos institutionnels ci-dessus renvoient vers les ressources publiques officielles de prévention et de contrôle). Tous les liens commerciaux (<code>rel=&quot;sponsored&quot;</code>) dirigent vers des sites en <code>.fr</code> titulaires d&apos;un agrément ANJ pour les paris sportifs ou le poker en ligne. Une commission partenaire peut être perçue lors d&apos;une ouverture de compte, sans surcoût pour l&apos;utilisateur.
           </p>
         </div>
 

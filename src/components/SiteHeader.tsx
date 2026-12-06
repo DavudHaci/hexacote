@@ -32,7 +32,7 @@ export const SiteHeader: React.FC = () => {
               <span className="text-sm font-semibold text-slate-500">.com</span>
             </span>
             <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
-              Observatoire Agréé ANJ • 18+
+              Comparateur Indépendant • 18+
             </span>
           </div>
         </Link>
@@ -45,14 +45,14 @@ export const SiteHeader: React.FC = () => {
             href="/#classement"
             className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-ivory-200/70 hover:text-marine-900"
           >
-            Comparateur ANJ
+            Comparatif des Opérateurs Agréés
           </Link>
           <Link
             href="/#simulateurs"
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-ivory-200/70 hover:text-marine-900"
           >
             <Calculator className="size-3.5 text-racing-600" />
-            Labo TRJ &amp; Budget
+            Simulateurs Pédagogiques
           </Link>
           <Link
             href="/terms-and-conditions"
@@ -78,7 +78,7 @@ export const SiteHeader: React.FC = () => {
         <div className="hidden items-center gap-2.5 sm:flex">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-racing-600/25 bg-racing-50 px-3 py-1 text-xs font-bold text-racing-700">
             <ShieldCheck className="size-3.5" />
-            100 % Licences ANJ (.fr)
+            Opérateurs .fr Agréés
           </span>
         </div>
 
@@ -101,14 +101,14 @@ export const SiteHeader: React.FC = () => {
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 hover:bg-ivory-100"
             >
-              Comparateur Opérateurs ANJ
+              Comparatif des Opérateurs Agréés
             </Link>
             <Link
               href="/#simulateurs"
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 hover:bg-ivory-100"
             >
-              Simulateurs TRJ &amp; Budget Récréatif
+              Simulateurs Pédagogiques
             </Link>
             <Link
               href="/terms-and-conditions"
@@ -129,7 +129,7 @@ export const SiteHeader: React.FC = () => {
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 hover:bg-ivory-100"
             >
-              À Propos &amp; Transparence
+              À Propos &amp; Indépendance
             </Link>
             <Link
               href="/contact-us"

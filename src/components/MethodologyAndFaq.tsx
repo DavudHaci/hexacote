@@ -11,23 +11,23 @@ export const MethodologyAndFaq: React.FC = () => {
   const pillars = [
     {
       weight: "Pondération 30 %",
-      title: "Conformité ANJ & Modération",
-      desc: "Contrôle de validité des licences PS/PH/PO sur anj.fr, clarté des plafonds d'auto-limitation et sécurité des fonds ségrégués.",
+      title: "Agréments & Outils de Modération",
+      desc: "Vérification des décisions publiques d'agrément sur anj.fr (Paris Sportifs & Poker) et présence des plafonds de dépôt et d'auto-exclusion.",
     },
     {
       weight: "Pondération 30 %",
-      title: "Compétitivité des Cotes",
-      desc: "Relevés périodiques sur Ligue 1, Champions League, Top 14, NBA et tournois ATP/WTA pour mesurer le TRJ effectif.",
+      title: "Clarté des Règlements d'Offres",
+      desc: "Examen des conditions générales promotionnelles : distinction entre remboursement Cash (après KYC) et crédits de jeu non retirables (Freebets).",
     },
     {
       weight: "Pondération 20 %",
-      title: "Clarté des Conditions",
-      desc: "Distinction stricte entre remboursement Cash retirable et crédits de jeu (Freebets / Feebets) soumis à rejeu.",
+      title: "Seuils de Dépôt & Modalités KYC",
+      desc: "Relevé documentaire du dépôt minimum exigé (5 € à 10 €), des moyens de paiement acceptés et des règles de validation des retraits SEPA.",
     },
     {
       weight: "Pondération 20 %",
-      title: "Virements & Assistance",
-      desc: "Dépôt minimum (5 € à 15 €), disponibilité du virement instantané SEPA gratuit et qualité du service client en français.",
+      title: "Applications & Canaux Support",
+      desc: "Disponibilité sur iOS/Android et accessibilité publique du service client francophone (chat, formulaire, téléphone ou courriel).",
     },
   ];
 
@@ -38,18 +38,18 @@ export const MethodologyAndFaq: React.FC = () => {
         <div id="methodologie" className="mb-14">
           <div className="mb-7 max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-[0.1em] text-racing-700">
-              Protocole d&apos;Évaluation Indépendant
+              Méthodologie Documentaire Transparente
             </span>
             <h2 className="mt-1.5 font-serif text-2xl font-bold text-marine-900 sm:text-3xl">
-              Notre barème d&apos;audit sur 10 points
+              Notre grille d&apos;évaluation documentaire sur 10 points
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Chaque opérateur autorisé par l&apos;Autorité Nationale des Jeux est testé selon quatre critères pondérés.{" "}
+              Nos scores reposent exclusivement sur l&apos;examen des documents publics officiels (décisions ANJ et CGU des opérateurs).{" "}
               <Link
                 href="/terms-and-conditions"
                 className="font-bold text-[#003189] underline underline-offset-2"
               >
-                Lire le protocole complet →
+                Consulter le tableau complet des scores vérifiés →
               </Link>
             </p>
           </div>
@@ -80,7 +80,7 @@ export const MethodologyAndFaq: React.FC = () => {
             Cadre Légal &amp; Fonctionnement
           </span>
           <h2 className="mt-1.5 font-serif text-2xl font-bold text-marine-900 sm:text-3xl">
-            Questions fréquentes sur les opérateurs agréés en France
+            Questions fréquentes sur la comparaison des opérateurs agréés
           </h2>
 
           <div className="mt-6 space-y-3">
@@ -104,11 +104,13 @@ export const MethodologyAndFaq: React.FC = () => {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="border-t border-ivory-200 px-5 py-4 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {item.answer}
-                    </div>
-                  )}
+                  <div
+                    className={`${
+                      isOpen ? "block" : "hidden"
+                    } border-t border-ivory-200 px-5 py-4 text-xs leading-relaxed text-slate-600 sm:text-sm`}
+                  >
+                    {item.answer}
+                  </div>
                 </div>
               );
             })}

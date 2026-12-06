@@ -29,11 +29,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(PORTAL_META.fullUrl),
   title: {
-    default: `${PORTAL_META.brand}.com — Comparateur Indépendant des Sites de Paris Sportifs Agréés ANJ (2026)`,
+    default: `${PORTAL_META.brand}.com — Comparatif Indépendant d'Opérateurs de Paris Sportifs & Poker (.fr)`,
     template: `%s | ${PORTAL_META.brand}.com`,
   },
   description:
-    "Observatoire et comparatif indépendant des opérateurs de paris sportifs, turf et poker en ligne agréés par l'ANJ en France. Cotes, retraits SEPA et outils de modération vérifiés. 18+.",
+    "Comparateur indépendant des opérateurs de paris sportifs et de poker en ligne agréés en France (.fr). Décisions d'agrément publiques, conditions de bonus et prévention 18+.",
   icons: {
     icon: "/favicon.svg",
   },
