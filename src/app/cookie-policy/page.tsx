@@ -66,14 +66,11 @@ export default function CookiePolicyPage() {
               1. Traceurs effectivement utilisés par HexaCote.com
             </h2>
             <p>
-              HexaCote.com privilégie une architecture sans cookies tiers intrusifs. Deux clés techniques de stockage navigateur sont utilisées pour le fonctionnement réglementaire du portail :
+              HexaCote.com privilégie une architecture sans cookies tiers intrusifs ni fenêtre bloquante (aucun interstitiel masquant le contenu éditorial). Une seule clé technique de stockage navigateur est utilisée pour mémoriser votre choix de consentement :
             </p>
             <ul className="list-disc space-y-1.5 pl-5">
               <li>
-                <code>hexacote_18plus_confirmed_v1</code> (<code>sessionStorage</code>) : mémorise durant la seule session en cours que vous avez attesté avoir 18 ans ou plus. Supprimé dès la fermeture de l&apos;onglet.
-              </li>
-              <li>
-                <code>hexacote_cnil_choice_v1</code> (<code>localStorage</code>) : enregistre votre décision concernant les traceurs (<code>accepted</code>, <code>refused</code> ou <code>essential</code>) afin de respecter votre choix sans réafficher le bandeau à chaque clic.
+                <code>hexacote_cnil_choice_v1</code> (<code>localStorage</code>) : enregistre votre décision concernant les traceurs (<code>accepted</code>, <code>refused</code> ou <code>essential</code>) afin de respecter votre choix sans réafficher le bandeau à chaque consultation.
               </li>
             </ul>
           </section>

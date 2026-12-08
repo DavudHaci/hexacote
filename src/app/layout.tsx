@@ -28,6 +28,9 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(PORTAL_META.fullUrl),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: `${PORTAL_META.brand}.com — Comparatif Indépendant d'Opérateurs de Paris Sportifs & Poker (.fr)`,
     template: `%s | ${PORTAL_META.brand}.com`,
